@@ -1,0 +1,48 @@
+{
+  "api": 1,
+  "id": "ski",
+  "name": "Ski resort",
+  "description": "Snow reported by the resort, open slopes and lifts, and the weekend weather of a ski resort, from a collector that pushes the data. Data: skiradar.fr, Open-Meteo.",
+  "version": "0.2.0",
+  "author": "Frédéric Mandin",
+  "license": "MIT",
+  "minPhoneBox": "0.11.2",
+  "icon": "icon.svg",
+  "reads": {
+    "push": [
+      "ski.*"
+    ],
+    "state": []
+  },
+  "locales": [
+    "en",
+    "fr"
+  ],
+  "widgets": [
+    {
+      "id": "station",
+      "name": "Ski resort",
+      "desc": "Status, reported snow, slopes, lifts and weekend weather of one resort.",
+      "html": "station.html",
+      "css": [
+        "station.css"
+      ],
+      "js": [
+        "view.js",
+        "station.js"
+      ],
+      "w": 6,
+      "h": 6,
+      "minW": 4,
+      "minH": 3,
+      "options": [
+        {
+          "key": "slug",
+          "label": "Resort key (the part after ski. in the pushed key)",
+          "type": "text",
+          "default": "sept-laux"
+        }
+      ]
+    }
+  ]
+}

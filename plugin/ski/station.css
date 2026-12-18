@@ -1,0 +1,57 @@
+/* Sizes are relative to both the width and the height of the widget: --u follows the smaller side. */
+:root { --u: min(1vw, 1.5vh); --fg: #f2f6fa; --dim: #9fb0c0; --warn: #f5b942; --card: rgba(255, 255, 255, 0.07); }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; color: var(--fg);
+  font-family: -apple-system, "Roboto", "Helvetica Neue", sans-serif; }
+#card { height: 100%; padding: calc(var(--u) * 2); display: grid; gap: calc(var(--u) * 1.6);
+  grid-template-rows: auto auto auto 1fr; background: var(--card); border-radius: calc(var(--u) * 2.5); }
+header { display: flex; justify-content: space-between; align-items: baseline; gap: calc(var(--u) * 2); min-width: 0; }
+h1 { margin: 0; font-size: clamp(14px, calc(var(--u) * 4.4), 40px); font-weight: 700; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+#updated { margin: 0 0 0 auto; color: var(--dim); font-size: clamp(10px, calc(var(--u) * 2.2), 18px); white-space: nowrap; }
+#empty { margin: 0; align-self: center; text-align: center; color: var(--dim); font-size: clamp(14px, calc(var(--u) * 3.6), 32px); }
+
+.snow-row { display: grid; grid-template-columns: auto 1fr auto auto; grid-template-areas: "label badge measured model";
+  align-items: baseline; column-gap: calc(var(--u) * 1.6); padding: calc(var(--u) * 0.6) 0; }
+.snow-row .label { grid-area: label; color: var(--dim); font-size: clamp(11px, calc(var(--u) * 2.8), 24px); }
+.snow-row .measured { grid-area: measured; }
+.snow-row .model { grid-area: model; }
+.snow-row .badge { grid-area: badge; }
+.snow-row .measured { font-size: clamp(18px, calc(var(--u) * 7), 64px); font-weight: 700; line-height: 1; }
+.snow-row .model { color: var(--dim); font-size: clamp(10px, calc(var(--u) * 2.4), 20px); min-width: 4ch; text-align: right; }
+.snow-row .model:not(:empty)::before { content: attr(data-prefix) " "; }
+.snow-row.model-only .measured { color: var(--dim); }
+.badge { white-space: nowrap; justify-self: start; color: #1a1300; background: var(--warn); border-radius: 999px;
+  padding: 0 calc(var(--u) * 1.4); font-size: clamp(9px, calc(var(--u) * 2), 16px); font-weight: 700; }
+
+#stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: calc(var(--u) * 1) calc(var(--u) * 2); }
+.stat { display: flex; justify-content: space-between; align-items: baseline; gap: calc(var(--u) * 1); min-width: 0; }
+.k { color: var(--dim); font-size: clamp(10px, calc(var(--u) * 2.4), 20px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v { font-size: clamp(12px, calc(var(--u) * 3.4), 30px); font-weight: 600; white-space: nowrap; }
+
+#days { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 1.6); min-height: 0; }
+.day { background: rgba(255, 255, 255, 0.06); border-radius: calc(var(--u) * 1.8); padding: calc(var(--u) * 1.2);
+  display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto auto; align-content: center;
+  column-gap: calc(var(--u) * 1.4); row-gap: calc(var(--u) * 0.4); min-width: 0; overflow: hidden; }
+.d-label { color: var(--dim); font-size: clamp(10px, calc(var(--u) * 2.6), 22px); grid-column: 1 / -1; }
+.d-icon { font-size: clamp(22px, calc(var(--u) * 9), 72px); line-height: 1; grid-row: 2 / 5; align-self: center; }
+.d-temps { font-size: clamp(13px, calc(var(--u) * 4.2), 36px); font-weight: 600; white-space: nowrap; }
+.d-snow, .d-wind { color: var(--dim); font-size: clamp(10px, calc(var(--u) * 2.8), 24px); white-space: nowrap; }
+.day .d-snow { grid-column: 2; }
+.day .d-wind { grid-column: 2; }
+
+#state { flex: none; white-space: nowrap; border-radius: 999px; padding: 0 calc(var(--u) * 1.4); font-weight: 700;
+  font-size: clamp(9px, calc(var(--u) * 2), 16px); color: #06130a; background: var(--dim); }
+#state.state-open { background: #5fd38a; }
+#state.state-partial { background: #8fc9f5; }
+#state.state-closed { background: #c4ccd4; }
+#state.state-unknown { background: transparent; color: var(--dim); box-shadow: inset 0 0 0 1px var(--dim); }
+
+/* Compact version: keep the snow, slopes, lifts and two short days. */
+@media (max-width: 340px), (max-height: 270px) { .extra { display: none !important; } }
+@media (max-height: 200px) { #days { display: none; } }
+@media (max-width: 300px) { #updated { display: none; } }
+@media (max-width: 240px) { #stats { grid-template-columns: 1fr; } }
+/* Narrow column: keep the measure and the badge; the modelled figure (unless it replaces the measure) is hidden. */
+@media (max-width: 260px) { .snow-row:not(.model-only) .model { display: none; } }

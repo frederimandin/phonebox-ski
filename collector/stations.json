@@ -1,0 +1,6 @@
+[
+  {"slug": "sept-laux", "name": "Les 7 Laux", "skiradar": "prapoutel", "massif": "alpes-du-nord",
+   "lat": 45.25668, "lon": 5.99559, "baseM": 1350, "summitM": 2400},
+  {"slug": "alpe-d-huez", "name": "Alpe d'Huez", "skiradar": "alpe-d-huez", "massif": "alpes-du-nord",
+   "lat": 45.09, "lon": 6.07, "baseM": 1860, "summitM": 3330}
+]
